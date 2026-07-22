@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRICS Trivia Challenge 2026</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Welcome Screen -->
+
+<div id="welcomeScreen">
+
+<img src="brics.png" id="logo">
+
+<h1>BRICS Trivia Challenge 2026</h1>
+
+<p>
+Click Start to begin the challenge.
+</p>
+
+<button id="startBtn">
+START
+</button>
+
+</div>
+
+<!-- Dice Screen -->
+
+<div id="diceScreen" style="display:none;">
+
+<h2>Click the Dice</h2>
+
+<div class="scene">
+
+<div id="cube">
+
+<div class="face front">
+<img src="brics.png">
+</div>
+
+<div class="face back">
+<img src="india.png">
+</div>
+
+<div class="face right">
+<img src="brazil.png">
+</div>
+
+<div class="face left">
+<img src="russia.png">
+</div>
+
+<div class="face top">
+<img src="china.png">
+</div>
+
+<div class="face bottom">
+<img src="southafrica.png">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Quiz Screen -->
+
+<div id="quizScreen" style="display:none;">
+
+<h2 id="questionNumber"></h2>
+
+<div id="timer">10</div>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+</div>
+
+<!-- Result -->
+
+<div id="resultScreen" style="display:none;">
+
+<h1>Quiz Finished!</h1>
+
+<h2 id="score"></h2>
+
+<button onclick="location.reload()">
+Play Again
+</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
