@@ -1,263 +1,3 @@
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
-}
-
-body{
-background:linear-gradient(135deg,#06244d,#0a5b88,#129490);
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-overflow:hidden;
-color:white;
-}
-
-#welcomeScreen,
-#diceScreen,
-#quizScreen,
-#resultScreen{
-text-align:center;
-width:100%;
-}
-
-#logo{
-width:220px;
-margin-bottom:20px;
-}
-
-h1{
-font-size:45px;
-margin-bottom:15px;
-}
-
-p{
-font-size:20px;
-margin-bottom:30px;
-}
-
-button{
-padding:15px 45px;
-font-size:22px;
-border:none;
-border-radius:50px;
-cursor:pointer;
-background:#ff9800;
-color:white;
-transition:.3s;
-}
-
-button:hover{
-transform:scale(1.08);
-}
-
-.scene{
-width:250px;
-height:250px;
-margin:auto;
-perspective:1000px;
-}
-
-#cube{
-
-width:180px;
-height:180px;
-position:relative;
-margin:auto;
-
-transform-style:preserve-3d;
-
-transform:
-rotateX(-30deg)
-rotateY(35deg);
-
-transition:transform 6s ease-in-out;
-
-cursor:pointer;
-
-}
-
-.face{
-
-position:absolute;
-
-width:180px;
-height:180px;
-
-border-radius:20px;
-
-overflow:hidden;
-
-border:3px solid white;
-
-box-shadow:
-0 0 20px rgba(255,255,255,.35);
-
-}
-
-.face img{
-
-width:100%;
-height:100%;
-object-fit:cover;
-
-}
-
-.front{
-transform:translateZ(90px);
-}
-
-.back{
-transform:rotateY(180deg) translateZ(90px);
-}
-
-.right{
-transform:rotateY(90deg) translateZ(90px);
-}
-
-.left{
-transform:rotateY(-90deg) translateZ(90px);
-}
-
-.top{
-transform:rotateX(90deg) translateZ(90px);
-}
-
-.bottom{
-transform:rotateX(-90deg) translateZ(90px);
-}
-
-.roll{
-
-animation:rollDice 6s forwards;
-
-}
-
-@keyframes rollDice{
-
-0%{
-
-transform:
-scale(1)
-rotateX(-30deg)
-rotateY(35deg);
-
-}
-
-30%{
-
-transform:
-scale(1.3)
-rotateX(360deg)
-rotateY(360deg);
-
-}
-
-60%{
-
-transform:
-scale(1.5)
-rotateX(720deg)
-rotateY(900deg);
-
-}
-
-100%{
-
-transform:
-scale(1.5)
-rotateX(1080deg)
-rotateY(1080deg);
-
-}
-
-}
-
-#timer{
-
-width:80px;
-height:80px;
-
-margin:20px auto;
-
-border-radius:50%;
-
-background:#ff5722;
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-font-size:35px;
-
-font-weight:bold;
-
-}
-
-#question{
-
-font-size:28px;
-
-margin:30px;
-
-}
-
-.option{
-
-width:420px;
-
-margin:15px auto;
-
-padding:15px;
-
-background:white;
-
-color:black;
-
-border-radius:12px;
-
-cursor:pointer;
-
-transition:.3s;
-
-font-size:20px;
-
-}
-
-.option:hover{
-
-background:#ffd54f;
-
-transform:scale(1.03);
-
-}
-
-.correct{
-
-background:#4CAF50 !important;
-
-color:white;
-
-}
-
-.wrong{
-
-background:#f44336 !important;
-
-color:white;
-
-}
-
-#score{
-
-font-size:45px;
-
-margin:25px;
-
-}
-
 const startBtn = document.getElementById("startBtn");
 const welcomeScreen = document.getElementById("welcomeScreen");
 const diceScreen = document.getElementById("diceScreen");
@@ -440,3 +180,138 @@ question.innerHTML=
 quiz[currentQuestion].question;
 
 options.innerHTML="";
+  quiz[currentQuestion].options.forEach(function(option,index){
+
+const btn=document.createElement("div");
+
+btn.className="option";
+
+btn.innerHTML=option;
+
+btn.onclick=function(){
+
+checkAnswer(index);
+
+};
+
+options.appendChild(btn);
+
+});
+
+countdown=setInterval(function(){
+
+timeLeft--;
+
+timer.innerHTML=timeLeft;
+
+if(timeLeft<=0){
+
+clearInterval(countdown);
+
+checkAnswer(-1);
+
+}
+
+},1000);
+
+}
+
+function checkAnswer(selected){
+
+clearInterval(countdown);
+
+const allOptions=document.querySelectorAll(".option");
+
+allOptions.forEach(function(btn){
+
+btn.style.pointerEvents="none";
+
+});
+
+const correct=quiz[currentQuestion].answer;
+
+if(selected===correct){
+
+score++;
+
+if(allOptions[correct])
+
+allOptions[correct].classList.add("correct");
+
+}else{
+
+if(selected!=-1 && allOptions[selected])
+
+allOptions[selected].classList.add("wrong");
+
+if(allOptions[correct])
+
+allOptions[correct].classList.add("correct");
+
+}
+
+setTimeout(nextQuestion,1500);
+
+}
+
+function nextQuestion(){
+
+currentQuestion++;
+
+if(currentQuestion<quiz.length){
+
+showQuestion();
+
+}else{
+
+showResult();
+
+}
+
+}
+
+function showResult(){
+
+quizScreen.style.display="none";
+
+resultScreen.style.display="block";
+
+const percentage=Math.round((score/quiz.length)*100);
+
+let message="";
+
+if(percentage===100){
+
+message="🏆 Perfect! You are a BRICS Master!";
+
+}else if(percentage>=80){
+
+message="🌟 Excellent Work!";
+
+}else if(percentage>=60){
+
+message="👏 Great Job!";
+
+}else if(percentage>=40){
+
+message="👍 Good Attempt!";
+
+}else{
+
+message="📚 Keep Learning and Try Again!";
+
+}
+
+scoreText.innerHTML=
+
+"Score: "+score+" / "+quiz.length+
+
+"<br><br>"+
+
+percentage+"%"+
+
+"<br><br>"+
+
+message;
+
+}
